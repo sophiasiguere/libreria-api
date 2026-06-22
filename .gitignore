@@ -1,0 +1,103 @@
+# Environment variables (sensitive)
+.env
+.env.local
+.env.*.local
+.env.production
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.iml
+
+# Java/Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+.classpath
+.project
+.settings/
+*.iws
+*.iml
+.gradle
+build/
+
+# Go
+bin/
+dist/
+*.o
+*.a
+*.so
+.go/
+vendor/
+*.test
+coverage.html
+coverage.out
+
+# Node (if used)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+data/
+postgres_data/
+mysql_data/
+
+# Logs
+logs/
+*.log
+*.log.*
+log.txt
+
+# Docker
+docker-compose.override.yml
+.docker/
+
+# Temp files
+*.tmp
+*.temp
+tmp/
+temp/
+
+# OS
+.DS_Store
+Thumbs.db
+.windows/
+
+# Credentials and secrets
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials.json
+private_key*
+
+# Build outputs
+dist/
+build/
+out/
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# IDE cache
+.vscode/settings.json
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/dictionaries/
+.idea/jsLibraryMappings.xml
+
+# Database files
+*.db-journal
+*.sqlite-journal

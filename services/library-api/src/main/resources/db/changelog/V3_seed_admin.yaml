@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 3
+      author: biblioteca-service
+      comment: "Seed admin user - password: admin123"
+      changes:
+        - insert:
+            tableName: usuarios
+            columns:
+              - column:
+                  name: nombre
+                  value: Administrador
+              - column:
+                  name: email
+                  value: admin@biblioteca.com
+              - column:
+                  name: password
+                  value: "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy"
+              - column:
+                  name: rol
+                  value: ADMIN
+              - column:
+                  name: activo
+                  valueBoolean: true

@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    driver-class-name: org.testcontainers.jdbc.ContainerDatabaseDriver
+    url: jdbc:tc:mysql:8.0:///biblioteca_test
+  jpa:
+    hibernate:
+      ddl-auto: none
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    listener:
+      auto-startup: false
+
+app:
+  jwt:
+    secret: dGVzdFNlY3JldEtleUZvckJpYmxpb3RlY2FTZXJ2aWNlVGVzdGluZzIwMjU=
+    expiration-ms: 3600000
+
+logging:
+  level:
+    root: WARN
+    com.library.biblioteca: INFO

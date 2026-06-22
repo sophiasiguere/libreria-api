@@ -1,0 +1,130 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: biblioteca-service
+
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:biblioteca_db}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${DB_USERNAME:biblioteca_user}
+    password: ${DB_PASSWORD:biblioteca_pass}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:kafka:29092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      retries: 3
+      acks: all
+      properties:
+        spring.json.add.type.headers: false
+    consumer:
+      group-id: library-api-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: com.library.biblioteca.kafka.LoanEventDeserializer
+      max-poll-records: 10
+      session-timeout-ms: 30000
+    listener:
+      ack-mode: auto
+      concurrency: 3
+      poll-timeout: 5000
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:c2VjdXJpdHlLZXlGb3JCaWJsaW90ZWNhU2VydmljZTIwMjVTZWN1cmVLZXlIZXJl}
+    expiration-ms: 86400000
+
+loan-service:
+  url: ${LOAN_SERVICE_URL:http://loan-service:8081}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+      show-components: always
+  health:
+    livenessState:
+      enabled: true
+    readinessState:
+      enabled: true
+    diskspace:
+      enabled: true
+    db:
+      enabled: true
+    kafka:
+      enabled: true
+
+logging:
+  level:
+    com.library.biblioteca: INFO
+    org.springframework.security: WARN
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      prestamoService:
+        register-health-indicator: true
+        sliding-window-size: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+      loanServiceClient:
+        register-health-indicator: true
+        sliding-window-size: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+  retry:
+    instances:
+      prestamoService:
+        max-attempts: 3
+        wait-duration: 1s
+      loanEventConsumer:
+        max-attempts: 5
+        wait-duration: 1000ms
+        retry-exceptions:
+          - com.library.biblioteca.kafka.LoanEventConsumer$TemporaryException
+        ignore-exceptions:
+          - com.library.biblioteca.kafka.LoanEventConsumer$PermanentException
+        exponential-backoff-multiplier: 2.0
+  timelimiter:
+    instances:
+      prestamoService:
+        timeout-duration: 5s

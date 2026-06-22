@@ -1,0 +1,77 @@
+databaseChangeLog:
+  - changeSet:
+      id: 2
+      author: biblioteca-service
+      changes:
+        - createTable:
+            tableName: libros
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: titulo
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: autor
+                  type: VARCHAR(150)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: isbn
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: anio_publicacion
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: genero
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: cantidad_total
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: cantidad_disponible
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+        - createIndex:
+            indexName: idx_libros_isbn
+            tableName: libros
+            columns:
+              - column:
+                  name: isbn
+        - createIndex:
+            indexName: idx_libros_autor
+            tableName: libros
+            columns:
+              - column:
+                  name: autor
+        - createIndex:
+            indexName: idx_libros_genero
+            tableName: libros
+            columns:
+              - column:
+                  name: genero
